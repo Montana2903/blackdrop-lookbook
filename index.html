@@ -204,7 +204,7 @@
           <button class="filter btn-outline rounded-full px-4 py-2 text-xs uppercase font-semibold whitespace-nowrap" data-cat="Ropa" onclick="filterCategory('Ropa')">Ropa</button>
           <button class="filter btn-outline text-gold-dynamic rounded-full px-4 py-2 text-xs uppercase font-semibold whitespace-nowrap" data-cat="Exclusivo" onclick="filterCategory('Exclusivo')">♛ Ediciones especiales</button>
         </div>
-        <input id="search" oninput="onSearch()" placeholder="Buscar por pieza o marca..." style="background:var(--surface); border:1px solid var(--card-border); color:var(--text-main);" class="rounded-xl px-4 py-3 text-xs outline-none md:w-72">
+        <input id="search" oninput="debounceSearch()" placeholder="Buscar por pieza o marca..." style="background:var(--surface); border:1px solid var(--card-border); color:var(--text-main);" class="rounded-xl px-4 py-3 text-xs outline-none md:w-72">
       </div>
       <div id="product-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
       <p id="empty-state" class="hidden py-16 text-center text-sm font-medium" style="color:var(--text-muted);">No hay productos en esta categoría.</p>
@@ -274,8 +274,7 @@ const PRODUCTS=[
   {id:17,brand:'Louis Vuitton',name:'LV Trainer – Denim Monograma Negro',category:'Ropa',isExclusive:true,bg:'white',image:'https://la.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-tenis-lv-trainer--BM9U5PMI02_PM2_Front%20view.png?wid=1180&hei=1180',description:'Tenis de culto inspirados en el calzado vintage de basquetbol, reinterpretados en denim Monograma y piel de becerro granulada con el motivo Monograma grabado en relieve. Colores y materiales a contraste que acentúan la compleja construcción del diseño. Fabricado en Italia.',materials:'Denim Monograma y piel de becerro granulada con motivo Monograma grabado en relieve, suela de goma con flores Monograma, logotipo LV en lengüeta, lateral y parte trasera, distintivo Vuitton en el lateral.',sizes:'Tallas 4.0 a 14.0 (US)'},
   {id:18,brand:'Gymshark',name:'Pants deportivos Oversized Wide-Leg',category:'Ropa',isExclusive:false,image:'https://bufferly.in/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-28-at-1.28.21-PM-3.jpeg',description:'Pantalones deportivos tipo track pants para hombre en corte oversize de pierna ancha, con detalles gráficos llamativos, comodidad de ajuste relajado y un estilo athleisure inspirado en el streetwear moderno.',materials:'Tejido técnico prémium de alta durabilidad y tacto suave.',sizes:'Corte holgado / Tallas S, M, L, XL'},
   {id:19,brand:'Hellstar',name:'Playera Oversized Negra oversized',category:'Ropa',isExclusive:false,image:'https://bajocostomx.com/cdn/shop/files/6A054A11-1D12-4255-B5D0-2ABC1B7423FC.jpg?v=1756867548&width=1946',description:'Playera Hellstar en color negro con diseño gráfico de alta calidad y aplicaciones distintivas de la marca. Incluye etiquetas internas y externas originales.',materials:'100% algodón de alta calidad.',sizes:'Corte holgado / Tallas S, M, L, XL'},
-  {id:20,brand:'Hellstar',name:'Sports Family Tee Black',category:'Ropa',isExclusive:false,image:'https://www.honeyluxurystore.com/cdn/shop/files/3f9e78b3.jpg',description:'Playera Hellstar Sports Family en color negro de la colección FW24. Presenta llamativos gráficos distintivos al frente con la estética urbana y rebelde característica de la marca.',materials:'100% algodón de alta calidad con tacto suave y gran durabilidad.',sizes:'Corte holgado / Tallas S, M, L, XL'},
-  {id:21,brand:'Báez',name:'BuZy Bat',category:'Gorras',isExclusive:true,image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKYw7RnJ04KpgZqCjRkPGZXi_g3CCC_eVhjYUmIEZJ7A&s',description:'Pieza exclusiva de la colección 3 Years BuZy de Báez con estética oscura y diseño frontal distintivo. Pensada para destacar en outfits streetwear de colección.',materials:'Algodón y poliéster de alta densidad con estructura rígida, bordados tridimensionales y detalles en relieve.',sizes:'Unitalla / Snapback ajustable'},
+  {id:20,brand:'Hellstar',name:'Sports Family Tee Black',category:'Ropa',isExclusive:false,image:'https://www.honeyluxurystore.com/cdn/shop/files/3f9e78b3.jpg',description:'Playera Hellstar Sports Family en color negro de la colección FW24. Presenta llamativos gráficos distintivos al frente con la estética urbana y rebelde característica de la marca.',materials:'100% algodón de alta calidad con tacto suave y gran durabilidad.',sizes:'Corte holgado / Tallas S, M, L, XL'},  {id:21,brand:'Báez',name:'BuZy Bat',category:'Gorras',isExclusive:true,image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKYw7RnJ04KpgZqCjRkPGZXi_g3CCC_eVhjYUmIEZJ7A&s',description:'Pieza exclusiva de la colección 3 Years BuZy de Báez con estética oscura y diseño frontal distintivo. Pensada para destacar en outfits streetwear de colección.',materials:'Algodón y poliéster de alta densidad con estructura rígida, bordados tridimensionales y detalles en relieve.',sizes:'Unitalla / Snapback ajustable'},
   {id:22,brand:'Barbas Hats',name:'B Star Graffiti',category:'Gorras',isExclusive:false,image:'https://http2.mlstatic.com/D_NQ_NP_730303-MLM98929053792_112025-O.webp',description:'Pieza urbana de Barbas Hats que fusiona el monograma clásico de la marca con trazos estilo graffiti y detalles de estrellas en contraste.',materials:'Algodón y gamuza sintética de alta densidad, bordados tridimensionales de alta definición y ajuste trasero snapback.',sizes:'Unitalla / Snapback ajustable'},
   {id:23,brand:'Barbas Hats',name:'B Cross 24k',category:'Gorras',isExclusive:false,image:'https://http2.mlstatic.com/D_Q_NP_2X_899529-MLM88494434176_072025-E-gorra-barbas-hats-b-chrome-black-diamantes-oro-premium.webp',description:'Pieza de alta gama de Barbas Hats en base negro intenso con el monograma "B" cruzado en acabado dorado 24k e incrustaciones brillantes de contraste.',materials:'Gamuza sintética y algodón de alta densidad, apliques metálicos con baño dorado e incrustaciones de cristales de alta refracción.',sizes:'Unitalla / Snapback ajustable'},
   {id:24,brand:'Barbas Hats',name:'INFERNO',category:'Gorras',isExclusive:false,image:'https://http2.mlstatic.com/D_Q_NP_2X_704226-MLM108983990694_032026-E.webp',description:'Pieza audaz de Barbas Hats en base negra con estética agresiva y detalles llamativos inspirados en flamas de alto contraste, ideal para destacar en un outfit streetwear.',materials:'Algodón y gamuza sintética de alta densidad, bordados tridimensionales de alta definición y ajuste trasero snapback.',sizes:'Unitalla / Snapback ajustable'},
@@ -295,21 +294,25 @@ const PRODUCTS=[
   {id:38,brand:'Rude Awakenings',name:'Sacred Heart — 3 Year Anniversary',category:'Gorras',isExclusive:true,image:'https://lookergt.com/cdn/shop/files/IMG_9869.webp?v=1779754305',description:'Gorra snapback de la colección RUDE III, lanzada por el 3er aniversario de Rude Awakenings. Corona estructurada media-alta tipo A-Frame con gráfico de llamas sublimado y bordado gótico "RUDE" en 3D al frente. Visera con costuras tipo espinas y acabado desgastado, parches góticos laterales y ojales de ventilación en forma de cruz. Bordado arqueado rojo y blanco en la parte trasera. Edición limitada de archivo con branding de aniversario.',materials:'Algodón cepillado de alto gramaje con paneles frontales reforzados, bordado de alta densidad, gráfico sublimado por transferencia de calor y cierre snapback ajustable. Incluye caja de colección RUDE III y certificado de autenticidad.',sizes:'Unitalla / Snapback ajustable'},
   {id:39,brand:'Big Boss',name:'Zoom - The Flash',category:'Gorras',isExclusive:false,image:'https://cazanovaonline.mx/cdn/shop/files/BIGBOSS__ELRAYORED_2.png?v=1771012602',description:'Gorra negra de perfil limpio con un rayo rojo en pedrería brillante como pieza central. El panel frontal lleva detalles sutiles tipo cristal en negro que elevan el acabado, y la visera texturizada refuerza la presencia premium del conjunto. Pieza llamativa y elegante, pensada para destacar sin ruido.',materials:'Algodón de alta densidad con estructura firme, apliques de pedrería roja y cristales negros en el panel frontal, visera texturizada y cierre trasero ajustable (snapback).',sizes:'Unitalla / Snapback ajustable'},
   {id:40,brand:'VQZ Caps',name:'GTA VI',category:'Gorras',isExclusive:false,image:'https://http2.mlstatic.com/D_NQ_NP_821711-CBT121433945730_122026-O.webp',description:'Gorra de edición urbana inspirada en la estética de Grand Theft Auto VI. Diseño estructurado de alto contraste ideal para completar un outfit streetwear con presencia.',materials:'Algodón y poliéster de alta densidad, bordados de alta definición y visera estructurada.',sizes:'Unitalla / Snapback ajustable'},
-  {id:41,brand:'Dandy Hats',name:'Path To Paradise (Dandy × Hellstar)',category:'Gorras',isExclusive:true,bg:'white',image:'https://www.mtycaps.com/cdn/shop/files/dandy_path_to_paradise_1.webp',description:'Edición limitada de la colaboración Dandy Hats × Hellstar en acabado negro total. Presenta la mascota de Hellstar en pedrería blanca con estrella al frente, leyenda "Paradise" en bordado 3D tono sobre tono, flamas bordadas en la visera curva y lettering gótico trasero con pedrería negra.',materials:'Tela estructurada negra de alta densidad, apliques de pedrería blanca y negra, bordados 3D de alta definición, forro interior estampado y cierre ajustable.',sizes:'Unitalla / Snapback ajustable'},
+  {id:41,brand:'Dandy Hats',brands:['Dandy Hats','Hellstar'],name:'Path To Paradise (Dandy × Hellstar)',category:'Gorras',isExclusive:true,bg:'white',image:'https://www.mtycaps.com/cdn/shop/files/dandy_path_to_paradise_1.webp',description:'Edición limitada de la colaboración Dandy Hats × Hellstar en acabado negro total. Presenta la mascota de Hellstar en pedrería blanca con estrella al frente, leyenda "Paradise" en bordado 3D tono sobre tono, flamas bordadas en la visera curva y lettering gótico trasero con pedrería negra.',materials:'Tela estructurada negra de alta densidad, apliques de pedrería blanca y negra, bordados 3D de alta definición, forro interior estampado y cierre ajustable.',sizes:'Unitalla / Snapback ajustable'},
 ];
 
 /* ---------- Estado ---------- */
-const BRANDS = [...new Set(PRODUCTS.map(p => p.brand))];
+const productBrands = p => p.brands || [p.brand];
+const brandLabel = p => productBrands(p).join(' × ');
+const BRANDS = [...new Set(PRODUCTS.flatMap(productBrands))];
 const FALLBACK_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="100%" height="100%" fill="#171717"/><text x="50%" y="50%" fill="#666" font-family="sans-serif" font-size="18" text-anchor="middle" dominant-baseline="middle">Imagen no disponible</text></svg>'
 );
+window.__FALLBACK__ = FALLBACK_IMG;
 
 let category = 'all';
 let brand = null;
 let slide = 0;
-let autoplay = true;
 let heroTimer = null;
+let heroResumeTimer = null;
 let searchTimer = null;
+let lastFocus = null;
 
 /* localStorage a prueba de modo privado / storage bloqueado */
 const store = {
@@ -324,8 +327,20 @@ const store = {
   }
 };
 
+/* Wishlist con clave estable brand::name (+ migración de IDs numéricos viejos) */
+const wishKey = p => `${p.brand}::${p.name}`;
+const byKey = new Map(PRODUCTS.map(p => [wishKey(p), p]));
+
 let wishlist = store.get('blackdrop-wishlist', []);
 if (!Array.isArray(wishlist)) wishlist = [];
+wishlist = wishlist.map(x => {
+  if (typeof x === 'number') {
+    const p = PRODUCTS.find(pp => pp.id === x);
+    return p ? wishKey(p) : null;
+  }
+  return x;
+}).filter(Boolean);
+store.set('blackdrop-wishlist', wishlist);
 
 /* ---------- Utilidades ---------- */
 function esc(s) {
@@ -343,7 +358,7 @@ function renderBrands() {
   document.getElementById('brand-pills').innerHTML = pills.map((b, i) => {
     const value = i ? b : null;
     const active = brand === value;
-    return `<button type="button" onclick="filterBrand(${i ? `'${esc(b)}'` : 'null'})"
+    return `<button type="button" onclick="filterBrand(${i ? `'${esc(b)}'` : 'null'})" aria-pressed="${active}"
       class="whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-all ${active ? 'btn-primary' : 'btn-outline'}">${esc(b)}</button>`;
   }).join('');
 }
@@ -353,14 +368,14 @@ function renderProducts() {
   const q = document.getElementById('search').value.trim().toLowerCase();
   const list = PRODUCTS.filter(p =>
     (category === 'all' || (category === 'Exclusivo' ? p.isExclusive : p.category === category)) &&
-    (!brand || p.brand === brand) &&
-    (!q || (p.name + ' ' + p.brand).toLowerCase().includes(q))
+    (!brand || productBrands(p).includes(brand)) &&
+    (!q || (p.name + ' ' + brandLabel(p)).toLowerCase().includes(q))
   );
 
   document.getElementById('empty-state').classList.toggle('hidden', list.length > 0);
 
   document.getElementById('product-grid').innerHTML = list.map((p, i) => {
-    const saved = wishlist.includes(p.id);
+    const saved = wishlist.includes(wishKey(p));
     const imgClass = p.bg ? 'img-contain object-contain p-6' : 'object-cover';
     const wrapBg = p.bg ? '#ffffff' : 'var(--surface)';
     return `
@@ -369,10 +384,10 @@ function renderProducts() {
         <div class="relative h-72 w-full overflow-hidden" style="background:${wrapBg};">
           <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"
                class="h-full w-full ${imgClass}"
-               onerror="this.onerror=null;this.src='${FALLBACK_IMG}';this.classList.add('opacity-50');">
+               onerror="this.onerror=null;this.src=window.__FALLBACK__;this.classList.add('opacity-50');">
         </div>
         <div class="p-5">
-          <p class="text-[10px] uppercase tracking-widest font-bold" style="color:var(--text-muted);">${esc(p.brand)}</p>
+          <p class="text-[10px] uppercase tracking-widest font-bold" style="color:var(--text-muted);">${esc(brandLabel(p))}</p>
           <h3 class="mt-2 font-bold uppercase tracking-wide" style="color:var(--text-main);">${esc(p.name)}</h3>
           <span class="mt-5 inline-block text-xs uppercase tracking-wider font-bold" style="color:var(--text-main);">Ver detalles →</span>
         </div>
@@ -380,7 +395,7 @@ function renderProducts() {
       <button type="button"
               class="absolute right-4 top-4 z-10 rounded-full backdrop-blur-md px-3 py-1 border font-bold"
               style="background:var(--pill-bg); border-color:var(--card-border); color:${saved ? 'var(--accent-gold)' : 'var(--text-main)'};"
-              onclick="toggleWish(${p.id})"
+              onclick="toggleWish('${esc(wishKey(p))}')"
               aria-label="${saved ? 'Quitar de favoritos' : 'Guardar en favoritos'}"
               aria-pressed="${saved}">${saved ? '♥' : '♡'}</button>
     </article>`;
@@ -390,6 +405,7 @@ function renderProducts() {
 /* ---------- Filtros ---------- */
 function filterCategory(c) {
   category = c;
+  brand = null;
   document.querySelectorAll('#category-filters .filter').forEach(b => {
     const on = b.dataset.cat === c;
     const isExcl = b.dataset.cat === 'Exclusivo';
@@ -415,6 +431,8 @@ function openProduct(id) {
   const p = PRODUCTS.find(x => x.id === id);
   if (!p) return;
 
+  lastFocus = document.activeElement;
+
   const img = document.getElementById('modal-image');
   const wrap = document.getElementById('modal-image-wrap');
 
@@ -429,7 +447,7 @@ function openProduct(id) {
   img.className = `h-full w-full ${p.bg ? 'object-contain p-6' : 'object-cover'}`;
   wrap.style.background = p.bg ? '#ffffff' : 'var(--surface)';
 
-  document.getElementById('modal-brand').textContent = p.brand;
+  document.getElementById('modal-brand').textContent = brandLabel(p);
   document.getElementById('modal-title').textContent = p.name;
   document.getElementById('modal-desc').textContent = p.description;
   document.getElementById('modal-materials').textContent = p.materials;
@@ -438,21 +456,24 @@ function openProduct(id) {
   const modal = document.getElementById('product-modal');
   modal.classList.remove('hidden');
   modal.classList.add('flex');
+  modal.querySelector('article').scrollTop = 0;
   document.body.style.overflow = 'hidden';
+  modal.querySelector('button').focus();
 }
 
 function closeProduct() {
   const modal = document.getElementById('product-modal');
   modal.classList.add('hidden');
   modal.classList.remove('flex');
-  if (document.getElementById('wishlist-modal').classList.contains('hidden')) {
-    document.body.style.overflow = '';
-  }
+  const wishOpen = !document.getElementById('wishlist-modal').classList.contains('hidden');
+  document.body.style.overflow = wishOpen ? 'hidden' : '';
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  lastFocus = null;
 }
 
 /* ---------- Favoritos ---------- */
-function toggleWish(id) {
-  wishlist = wishlist.includes(id) ? wishlist.filter(x => x !== id) : [...wishlist, id];
+function toggleWish(key) {
+  wishlist = wishlist.includes(key) ? wishlist.filter(x => x !== key) : [...wishlist, key];
   store.set('blackdrop-wishlist', wishlist);
   document.getElementById('wishlist-count').textContent = wishlist.length;
   renderProducts();
@@ -460,12 +481,12 @@ function toggleWish(id) {
 }
 
 function renderWishlist() {
-  const items = wishlist.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+  const items = wishlist.map(k => byKey.get(k)).filter(Boolean);
   document.getElementById('wishlist-items').innerHTML = items.length
     ? items.map(p => `
       <div class="flex items-center justify-between gap-3 border-b py-3" style="border-color:var(--card-border);">
         <button type="button" class="text-left text-xs font-semibold hover:opacity-70" style="color:var(--text-main);" onclick="toggleWishlistModal();openProduct(${p.id})">${esc(p.name)}</button>
-        <button type="button" onclick="toggleWish(${p.id})" class="text-xs font-bold hover:opacity-70 shrink-0" style="color:var(--text-muted);">Quitar</button>
+        <button type="button" onclick="toggleWish('${esc(wishKey(p))}')" class="text-xs font-bold hover:opacity-70 shrink-0" style="color:var(--text-muted);">Quitar</button>
       </div>`).join('')
     : `<p class="py-5 text-center text-sm" style="color:var(--text-muted);">No hay piezas guardadas.</p>`;
 }
@@ -473,14 +494,23 @@ function renderWishlist() {
 function toggleWishlistModal() {
   const m = document.getElementById('wishlist-modal');
   const opening = m.classList.contains('hidden');
+  if (opening) lastFocus = document.activeElement;
   m.classList.toggle('hidden', !opening);
   m.classList.toggle('flex', opening);
-  document.body.style.overflow = opening ? 'hidden' : '';
-  if (opening) renderWishlist();
+  const productOpen = !document.getElementById('product-modal').classList.contains('hidden');
+  document.body.style.overflow = (opening || productOpen) ? 'hidden' : '';
+  if (opening) {
+    renderWishlist();
+    m.querySelector('button').focus();
+  } else if (lastFocus && document.contains(lastFocus)) {
+    lastFocus.focus();
+    lastFocus = null;
+  }
 }
 
 /* ---------- Tema ---------- */
 const systemLightQuery = window.matchMedia('(prefers-color-scheme: light)');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function syncThemeBtn() {
   const isLight = document.documentElement.classList.contains('light');
@@ -537,22 +567,30 @@ function paintSlide(i) {
   });
 }
 
-/* Cambio manual: apaga el autoplay para siempre */
+/* Cambio manual: pausa y reanuda a los 30 s (nunca si el usuario pidió menos movimiento) */
 function changeSlide(i) {
-  autoplay = false;
   clearInterval(heroTimer);
+  clearTimeout(heroResumeTimer);
   slide = i;
   paintSlide(i);
+  if (!reduceMotion.matches) {
+    heroResumeTimer = setTimeout(startHero, 30000);
+  }
 }
 
 function startHero() {
   clearInterval(heroTimer);
+  if (reduceMotion.matches) return;
   heroTimer = setInterval(() => {
-    if (!autoplay) { clearInterval(heroTimer); return; }
     slide = (slide + 1) % slides.length;
     paintSlide(slide);
   }, 6000);
 }
+
+reduceMotion.addEventListener('change', e => {
+  if (e.matches) clearInterval(heroTimer);
+  else startHero();
+});
 
 /* ---------- Eventos globales ---------- */
 document.getElementById('product-modal').addEventListener('click', e => {
@@ -565,17 +603,23 @@ document.getElementById('wishlist-modal').addEventListener('click', e => {
 
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  closeProduct();
-  const w = document.getElementById('wishlist-modal');
-  w.classList.add('hidden');      // FIX: quitar flex, si no la capa se queda pegada
-  w.classList.remove('flex');
-  document.body.style.overflow = '';
+  const productOpen = !document.getElementById('product-modal').classList.contains('hidden');
+  const wishOpen = !document.getElementById('wishlist-modal').classList.contains('hidden');
+  if (productOpen) closeProduct();
+  if (wishOpen) {
+    const w = document.getElementById('wishlist-modal');
+    w.classList.add('hidden');
+    w.classList.remove('flex');
+  }
+  const stillOpen = !document.getElementById('product-modal').classList.contains('hidden')
+                 || !document.getElementById('wishlist-modal').classList.contains('hidden');
+  document.body.style.overflow = stillOpen ? 'hidden' : '';
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  lastFocus = null;
 });
 
 /* ---------- Arranque ---------- */
 syncThemeBtn();
-renderBrands();
-renderProducts();
 filterCategory('all');
 document.getElementById('wishlist-count').textContent = wishlist.length;
 paintSlide(0);
